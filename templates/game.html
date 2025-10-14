@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Blackjack Game - Royal Casino{% endblock %}
+
+{% block content %}
+<div class="game-container">
+    <nav class="game-nav">
+        <a href="{{ url_for('casino') }}" class="btn btn-secondary">← Back to Lobby</a>
+        <div class="game-info">
+            <span class="tier-badge-small" style="color: {{ tier.color }};">
+                {{ tier.icon }} {{ tier.name }}
+            </span>
+            <span class="balance-small">Balance: $<span id="balance">{{ "%.2f"|format(user.balance) }}</span></span>
+        </div>
+    </nav>
+    
+    <div class="game-board">
+        <div class="dealer-section">
+            <h3>Dealer</h3>
+            <div id="dealer-cards" class="card-container">
+                <!-- Dealer cards will appear here -->
+            </div>
+            <p class="hand-value">Value: <span id="dealer-value">-</span></p>
+        </div>
+        
+        <div class="player-section">
+            <h3>{{ user.username }}</h3>
+            <div id="player-cards" class="card-container">
+                <!-- Player cards will appear here -->
+            </div>
+            <p class="hand-value">Value: <span id="player-value">-</span></p>
+        </div>
+        
+        <div class="game-controls">
+            <div id="bet-section" class="bet-section">
+                <h3>Place Your Bet</h3>
+                <div class="bet-options">
+                    <button class="bet-btn" onclick="setBet(100)">$100</button>
+                    <button class="bet-btn" onclick="setBet(500)">$500</button>
+                    <button class="bet-btn" onclick="setBet(1000)">$1,000</button>
+                    <button class="bet-btn" onclick="setBet(5000)">$5,000</button>
+                </div>
+                <div class="custom-bet">
+                    <input type="number" id="custom-bet" placeholder="Custom amount" min="1" step="1">
+                    <button class="btn btn-primary" onclick="startGameWithCustomBet()">Deal</button>
+                </div>
+            </div>
+            
+            <div id="action-section" class="action-section" style="display: none;">
+                <button class="btn btn-success" onclick="hit()">Hit</button>
+                <button class="btn btn-warning" onclick="stand()">Stand</button>
+                <button class="btn btn-primary" onclick="newGame()">New Game</button>
+            </div>
+            
+            <div id="result-section" class="result-section" style="display: none;">
+                <h2 id="result-text"></h2>
+                <button class="btn btn-success btn-large" onclick="newGame()">Play Again</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/game.js') }}"></script>
+{% endblock %}

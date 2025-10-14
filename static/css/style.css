@@ -1,0 +1,587 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a0a0a 0%, #0a3a2a 100%);
+    color: #fff;
+    min-height: 100vh;
+}
+
+/* Flash Messages */
+.flash-messages {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.flash-message {
+    padding: 15px 20px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-width: 300px;
+    animation: slideIn 0.3s ease-out;
+}
+
+.flash-success {
+    background: #10b981;
+    color: white;
+}
+
+.flash-error {
+    background: #ef4444;
+    color: white;
+}
+
+.flash-message button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0 5px;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Auth Pages */
+.auth-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.casino-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.casino-header h1 {
+    font-size: 3em;
+    color: #ffd700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 215, 0, 0.3);
+    margin-bottom: 10px;
+}
+
+.tagline {
+    font-size: 1.2em;
+    color: #c0c0c0;
+    font-style: italic;
+}
+
+.auth-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.auth-card h2 {
+    color: #ffd700;
+    margin-bottom: 25px;
+    text-align: center;
+    font-size: 2em;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #c0c0c0;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #ffd700;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+    color: #1a0a0a;
+    width: 100%;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.btn-success {
+    background: #10b981;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #059669;
+    transform: translateY(-2px);
+}
+
+.btn-warning {
+    background: #f59e0b;
+    color: white;
+}
+
+.btn-warning:hover {
+    background: #d97706;
+}
+
+.btn-large {
+    padding: 16px 32px;
+    font-size: 18px;
+}
+
+.auth-link {
+    text-align: center;
+    margin-top: 20px;
+    color: #c0c0c0;
+}
+
+.auth-link a {
+    color: #ffd700;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-link a:hover {
+    text-decoration: underline;
+}
+
+.welcome-bonus {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Casino Lobby */
+.casino-lobby {
+    min-height: 100vh;
+}
+
+.casino-nav {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #ffd700;
+}
+
+.casino-nav h1 {
+    color: #ffd700;
+    font-size: 1.8em;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.username {
+    color: #ffd700;
+    font-weight: 600;
+    font-size: 1.1em;
+}
+
+.lobby-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+    padding: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.player-info-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 30px;
+}
+
+.tier-badge {
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.tier-icon {
+    font-size: 2em;
+    margin-right: 10px;
+}
+
+.tier-name {
+    font-size: 1.3em;
+    font-weight: 700;
+}
+
+.balance-display {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.balance-display h2 {
+    color: #c0c0c0;
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+.balance-amount {
+    color: #10b981;
+    font-size: 2.5em;
+    font-weight: 700;
+}
+
+.tier-info {
+    margin: 30px 0;
+}
+
+.tier-info h3 {
+    color: #ffd700;
+    margin-bottom: 15px;
+}
+
+.tier-info ul {
+    list-style: none;
+}
+
+.tier-info li {
+    padding: 10px;
+    margin: 8px 0;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.games-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.games-section h2 {
+    color: #ffd700;
+    font-size: 2em;
+    margin-bottom: 30px;
+}
+
+.game-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 40px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+    border-color: #ffd700;
+}
+
+.game-icon {
+    font-size: 5em;
+    margin-bottom: 20px;
+}
+
+.game-card h3 {
+    color: #ffd700;
+    font-size: 2em;
+    margin-bottom: 15px;
+}
+
+.game-card p {
+    color: #c0c0c0;
+    font-size: 1.2em;
+    margin-bottom: 25px;
+}
+
+/* Game Page */
+.game-container {
+    min-height: 100vh;
+}
+
+.game-nav {
+    background: rgba(0, 0, 0, 0.5);
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #ffd700;
+}
+
+.game-info {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.tier-badge-small {
+    font-size: 1.2em;
+    font-weight: 600;
+}
+
+.balance-small {
+    font-size: 1.3em;
+    font-weight: 600;
+    color: #10b981;
+}
+
+.game-board {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.dealer-section,
+.player-section {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.dealer-section h3,
+.player-section h3 {
+    color: #ffd700;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+
+.card-container {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    min-height: 120px;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    color: #000;
+    border-radius: 10px;
+    padding: 15px 10px;
+    min-width: 80px;
+    text-align: center;
+    font-weight: 600;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    animation: dealCard 0.3s ease-out;
+}
+
+.card.red {
+    color: #ef4444;
+}
+
+@keyframes dealCard {
+    from {
+        transform: translateY(-100px) rotateY(180deg);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) rotateY(0);
+        opacity: 1;
+    }
+}
+
+.card-hidden {
+    background: linear-gradient(135deg, #1a0a0a, #0a3a2a);
+    color: #ffd700;
+    border: 2px solid #ffd700;
+    border-radius: 10px;
+    padding: 15px 10px;
+    min-width: 80px;
+    text-align: center;
+    font-weight: 600;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.hand-value {
+    font-size: 1.5em;
+    color: #10b981;
+    margin-top: 15px;
+}
+
+.game-controls {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+}
+
+.bet-section h3,
+.result-section h2 {
+    color: #ffd700;
+    margin-bottom: 25px;
+    font-size: 2em;
+}
+
+.bet-options {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.bet-btn {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-size: 1.2em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.bet-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+
+.custom-bet {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.custom-bet input {
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-size: 16px;
+    width: 200px;
+}
+
+.custom-bet input:focus {
+    outline: none;
+    border-color: #ffd700;
+}
+
+.action-section {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.result-section {
+    text-align: center;
+}
+
+#result-text {
+    font-size: 2.5em;
+    margin-bottom: 30px;
+}
+
+#result-text.win {
+    color: #10b981;
+}
+
+#result-text.lose {
+    color: #ef4444;
+}
+
+#result-text.push {
+    color: #ffd700;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .lobby-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .casino-nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .bet-options {
+        flex-direction: column;
+    }
+    
+    .card-container {
+        flex-direction: column;
+    }
+}
