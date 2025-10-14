@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Casino Lobby - Royal Blackjack{% endblock %}
+
+{% block content %}
+<div class="casino-lobby">
+    <nav class="casino-nav">
+        <div class="nav-left">
+            <h1>🎰 ROYAL BLACKJACK</h1>
+        </div>
+        <div class="nav-right">
+            <span class="username">{{ user.username }}</span>
+            <a href="{{ url_for('logout') }}" class="btn btn-secondary">Logout</a>
+        </div>
+    </nav>
+    
+    <div class="lobby-content">
+        <div class="player-info-card">
+            <div class="tier-badge" style="background: linear-gradient(135deg, {{ tier.color }}, {{ tier.color }}dd);">
+                <span class="tier-icon">{{ tier.icon }}</span>
+                <span class="tier-name">{{ tier.name }} Member</span>
+            </div>
+            
+            <div class="balance-display">
+                <h2>Account Balance</h2>
+                <p class="balance-amount">${{ "%.2f"|format(user.balance) }}</p>
+            </div>
+            
+            <div class="tier-info">
+                <h3>Membership Tiers</h3>
+                <ul>
+                    <li><span class="tier-icon">🔶</span> Bronze: $0 - $19,999</li>
+                    <li><span class="tier-icon">⭐</span> Silver: $20,000 - $49,999</li>
+                    <li><span class="tier-icon">👑</span> Gold: $50,000 - $99,999</li>
+                    <li><span class="tier-icon">💎</span> Platinum: $100,000+</li>
+                </ul>
+            </div>
+            
+            <form method="POST" action="{{ url_for('reset_balance') }}" onsubmit="return confirm('Are you sure you want to reset your balance to $10,000?');">
+                <button type="submit" class="btn btn-warning">Reset Balance</button>
+            </form>
+        </div>
+        
+        <div class="games-section">
+            <h2>Available Games</h2>
+            <div class="game-card">
+                <div class="game-icon">🃏</div>
+                <h3>Blackjack</h3>
+                <p>Classic 21 - Beat the dealer!</p>
+                <a href="{{ url_for('game') }}" class="btn btn-success btn-large">Play Now</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
