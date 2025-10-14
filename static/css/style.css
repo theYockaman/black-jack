@@ -475,6 +475,41 @@ body {
     margin-top: 15px;
 }
 
+.recommendation-box {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(6, 182, 212, 0.2));
+    border: 2px solid #10b981;
+    border-radius: 10px;
+    padding: 15px 20px;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: pulse 2s infinite;
+}
+
+.recommendation-icon {
+    font-size: 1.8em;
+}
+
+.recommendation-text {
+    font-size: 1.2em;
+    color: #fff;
+}
+
+.recommendation-text strong {
+    color: #ffd700;
+    font-size: 1.1em;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(16, 185, 129, 0.6);
+    }
+}
+
 .game-controls {
     background: rgba(255, 255, 255, 0.05);
     backdrop-filter: blur(10px);

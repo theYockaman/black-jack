@@ -59,6 +59,9 @@ function startGame() {
         // Update balance
         document.getElementById('balance').textContent = data.balance.toFixed(2);
         
+        // Get and display recommendation
+        getRecommendation();
+        
         // Check for blackjack
         if (data.player_value === 21) {
             setTimeout(() => stand(), 500);
@@ -96,7 +99,11 @@ function hit() {
         // Check if game is over
         if (data.game_over) {
             gameActive = false;
+            hideRecommendation();
             endGame('You Busted! Dealer Wins', 'lose');
+        } else {
+            // Update recommendation after hit
+            getRecommendation();
         }
     })
     .catch(error => {
@@ -107,6 +114,8 @@ function hit() {
 
 function stand() {
     if (!gameActive) return;
+    
+    hideRecommendation();
     
     fetch('/api/stand', {
         method: 'POST',
@@ -172,6 +181,7 @@ function newGame() {
     document.getElementById('bet-section').style.display = 'block';
     document.getElementById('action-section').style.display = 'none';
     document.getElementById('result-section').style.display = 'none';
+    hideRecommendation();
     
     // Clear cards
     document.getElementById('player-cards').innerHTML = '';
@@ -223,6 +233,27 @@ function displayCards(player, cards) {
         
         container.appendChild(cardElement);
     });
+}
+
+function getRecommendation() {
+    fetch('/api/get_recommendation', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.recommendation) {
+            document.getElementById('recommendation').textContent = data.recommendation;
+            document.getElementById('recommendation-box').style.display = 'flex';
+        }
+    })
+    .catch(error => console.error('Error fetching recommendation:', error));
+}
+
+function hideRecommendation() {
+    document.getElementById('recommendation-box').style.display = 'none';
 }
 
 // Update balance periodically

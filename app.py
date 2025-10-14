@@ -279,6 +279,127 @@ def get_balance():
         'tier': current_user.get_tier()
     })
 
+def get_basic_strategy_recommendation(player_value, dealer_upcard_value, has_ace, can_double=True):
+    """
+    Returns the optimal play based on Basic Strategy for Blackjack
+    """
+    # Handle soft hands (hands with an Ace counted as 11)
+    if has_ace and player_value <= 21:
+        # Soft totals (A,2 through A,9)
+        if player_value == 19 or player_value == 20 or player_value == 21:
+            return 'Stand'
+        elif player_value == 18:
+            if dealer_upcard_value >= 9:
+                return 'Hit'
+            elif dealer_upcard_value >= 3 and dealer_upcard_value <= 6 and can_double:
+                return 'Double Down (or Hit)'
+            else:
+                return 'Stand'
+        elif player_value == 17:
+            if dealer_upcard_value >= 3 and dealer_upcard_value <= 6 and can_double:
+                return 'Double Down (or Hit)'
+            else:
+                return 'Hit'
+        elif player_value >= 13 and player_value <= 16:
+            if dealer_upcard_value >= 4 and dealer_upcard_value <= 6 and can_double:
+                return 'Double Down (or Hit)'
+            else:
+                return 'Hit'
+        else:
+            return 'Hit'
+    
+    # Hard totals
+    if player_value >= 17:
+        return 'Stand'
+    elif player_value >= 13 and player_value <= 16:
+        if dealer_upcard_value >= 2 and dealer_upcard_value <= 6:
+            return 'Stand'
+        else:
+            return 'Hit'
+    elif player_value == 12:
+        if dealer_upcard_value >= 4 and dealer_upcard_value <= 6:
+            return 'Stand'
+        else:
+            return 'Hit'
+    elif player_value == 11:
+        if can_double:
+            return 'Double Down'
+        else:
+            return 'Hit'
+    elif player_value == 10:
+        if dealer_upcard_value >= 2 and dealer_upcard_value <= 9 and can_double:
+            return 'Double Down'
+        else:
+            return 'Hit'
+    elif player_value == 9:
+        if dealer_upcard_value >= 3 and dealer_upcard_value <= 6 and can_double:
+            return 'Double Down'
+        else:
+            return 'Hit'
+    else:
+        return 'Hit'
+
+@app.route('/api/get_recommendation', methods=['POST'])
+@login_required
+def get_recommendation():
+    """
+    Get Basic Strategy recommendation for the current game state
+    """
+    if not session.get('game_active'):
+        return jsonify({'error': 'No active game'}), 400
+    
+    from Card import Card
+    from Hand import Hand
+    
+    player_cards = session.get('player_cards', [[]])[0]
+    dealer_cards = session.get('dealer_cards', [])
+    
+    if not player_cards or not dealer_cards:
+        return jsonify({'error': 'Invalid game state'}), 400
+    
+    # Parse player cards to check for ace and calculate value
+    hand = Hand()
+    has_ace_as_11 = False
+    
+    for card_str in player_cards:
+        parts = card_str.split(' of ')
+        value = parts[0].lower()
+        suit = parts[1].replace('s', '').lower()
+        card = Card(value, suit)
+        hand.drawCard(card)
+    
+    player_value = hand.handValue()
+    
+    # Check if hand has an Ace counted as 11
+    for card in hand.cards:
+        if card.value == 'ace' and card.trueValue == 11:
+            has_ace_as_11 = True
+            break
+    
+    # Parse dealer's upcard
+    dealer_upcard_str = dealer_cards[0]
+    parts = dealer_upcard_str.split(' of ')
+    dealer_value_str = parts[0].lower()
+    dealer_suit = parts[1].replace('s', '').lower()
+    dealer_card = Card(dealer_value_str, dealer_suit)
+    dealer_upcard_value = dealer_card.trueValue
+    
+    # Can only double on first two cards
+    can_double = len(player_cards) == 2
+    
+    recommendation = get_basic_strategy_recommendation(
+        player_value, 
+        dealer_upcard_value, 
+        has_ace_as_11,
+        can_double
+    )
+    
+    return jsonify({
+        'recommendation': recommendation,
+        'player_value': player_value,
+        'dealer_upcard': dealer_upcard_value
+    })
+
 if __name__ == '__main__':
     with app.app_context():
         db.create_all()
