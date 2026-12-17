@@ -7,13 +7,17 @@ import os
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'blackjack-casino-secret-key-change-in-production'
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///casino.db'
+app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL', 'sqlite:///casino.db')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
 login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = 'login'
+
+# Length is the only rule for a new password; signing in never checks it.
+MIN_PASSWORD = 8
+MAX_PASSWORD = 256
 
 # User Model
 class User(UserMixin, db.Model):
@@ -57,7 +61,11 @@ def register():
     
     if request.method == 'POST':
         username = request.form.get('username')
-        password = request.form.get('password')
+        password = request.form.get('password') or ''
+        
+        if not MIN_PASSWORD <= len(password) <= MAX_PASSWORD:
+            flash(f'Password must be {MIN_PASSWORD} to {MAX_PASSWORD} characters.', 'error')
+            return redirect(url_for('register'))
         
         if User.query.filter_by(username=username).first():
             flash('Username already exists!', 'error')
@@ -71,7 +79,7 @@ def register():
         flash('Registration successful! Please login.', 'success')
         return redirect(url_for('login'))
     
-    return render_template('register.html')
+    return render_template('register.html', min_password=MIN_PASSWORD, max_password=MAX_PASSWORD)
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
