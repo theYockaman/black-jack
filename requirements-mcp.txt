@@ -1,0 +1,4 @@
+# The MCP tools for AI clients (README, "MCP tools"). Needs Python 3.11 or newer. From this folder:
+#   pip install -r requirements-mcp.txt
+./vendor/tool_kit-0.3.0-py3-none-any.whl
+./vendor/utilities_kit-0.2.0-py3-none-any.whl
